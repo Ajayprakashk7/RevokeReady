@@ -1,6 +1,7 @@
 "use strict";
 const byId=id=>document.getElementById(id);
 document.querySelectorAll('button.copy').forEach(button=>{
+  button.hidden=false;
   button.addEventListener('click',async()=>{
     const value=button.parentElement.querySelector('code').textContent;
     try{await navigator.clipboard.writeText(value);button.textContent='Copied';}
@@ -31,3 +32,9 @@ async function refresh(){
   byId('freshness').textContent=count===3?'Live GitHub metadata • examples and documentation are pinned to '+metadata.sha.slice(0,8):count===0?'Published snapshot • live metadata unavailable':'Partially refreshed • unavailable fields retain published snapshot';
 }
 refresh();
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+document.querySelectorAll('.dossier-steps details').forEach(detail=>detail.addEventListener('toggle',()=>{
+ if(detail.open&&window.gsap&&!motion.matches){
+  gsap.fromTo(detail.querySelector('p'),{opacity:.35,y:4},{opacity:1,y:0,duration:.25,ease:'power2.out',overwrite:true,clearProps:'opacity,transform'});
+ }
+}));
