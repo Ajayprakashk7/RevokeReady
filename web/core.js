@@ -94,6 +94,42 @@
       verify:
         "Use trustworthy issuer-side evidence for the exact grant and associated access; an HTTP success response or local disconnect alone is insufficient. Review derived or separate credentials.",
     },
+    "entra-user-session": {
+      name: "Microsoft Entra user identity and sessions",
+      source:
+        "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access",
+      action:
+        "Authorized identity administrator reviews the exact user, blocks new sign-ins if incident policy requires, and revokes refresh tokens. Coordinate shared or break-glass identity impact.",
+      verify:
+        "Review sign-in block and revocation state, applicable token lifetime and independent application sessions. Existing access may persist; don't claim every session has ended.",
+    },
+    "entra-app-session": {
+      name: "Application session independent of Entra",
+      source:
+        "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access",
+      action:
+        "Identify the exact application account and its own sessions. Ask the authorized app owner to revoke sessions or deprovision the user as appropriate.",
+      verify:
+        "Verify app-side session denial or deprovisioning separately; identity-provider refresh revocation alone is not sufficient.",
+    },
+    "aws-access-key": {
+      name: "AWS IAM long-term access key",
+      source:
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html",
+      action:
+        "Have the authorized AWS account operator identify the exact IAM key and disable or rotate it according to incident policy. Review shared services and separately issued sessions.",
+      verify:
+        "Confirm the exact key is inactive or removed in the correct account. Review temporary credentials and alternate principals independently.",
+    },
+    "aws-role-session": {
+      name: "AWS IAM role temporary sessions",
+      source:
+        "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html",
+      action:
+        "Have the authorized role owner review all consumers and revoke existing role sessions where approved. Prevent unauthorized new role assumption separately.",
+      verify:
+        "Review the role-session denial cutoff and trust/issuance controls. A new assumption after a revocation cutoff may still receive access.",
+    },
     "other-manual": {
       name: "Other or not yet classified",
       source: "https://www.rfc-editor.org/rfc/rfc7009",

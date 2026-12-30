@@ -19,8 +19,7 @@
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">R<span></span></span>
         <div>
-          <strong>RevokeReady</strong
-          ><small>Access response workspace · v1.0</small>
+          <strong>RevokeReady</strong><small>Access response workspace</small>
         </div>
       </div>
       <div class="header-status">
@@ -33,9 +32,10 @@
           <p class="eyebrow">INCIDENT READINESS / LOCAL WORKSPACE</p>
           <h1>Disconnect is not revocation.</h1>
           <p>
-            Map which AI tools use which grants, understand collateral impact,
-            and keep a record of provider-side observations. Nothing in this
-            workspace contacts providers or disables access.
+            Map which applications, services and AI agents use which grants,
+            understand collateral impact, and keep a record of provider-side
+            observations. Nothing in this workspace contacts providers or
+            disables access.
           </p>
         </div>
         <aside class="hero-box">
@@ -85,7 +85,7 @@
       <section class="metrics" aria-label="Inventory summary">
         <article>
           <span>DECLARED ACTORS</span><strong id="actor-count">0</strong
-          ><small>AI tools and workloads</small>
+          ><small>Applications and workloads</small>
         </article>
         <article>
           <span>DECLARED GRANTS</span><strong id="grant-count">0</strong
@@ -207,6 +207,18 @@
             </p>
             <fieldset>
               <legend>Target actors</legend>
+              <div class="row">
+                <button id="targets-all" type="button" class="secondary">
+                  Select all for preview
+                </button>
+                <button id="targets-clear" type="button" class="secondary">
+                  Clear selection
+                </button>
+              </div>
+              <p class="muted">
+                Selection only changes the plan. No stop or revocation occurs in
+                this browser.
+              </p>
               <div id="targets" class="checkbox-grid"></div>
             </fieldset>
             <div class="fresh-row">
