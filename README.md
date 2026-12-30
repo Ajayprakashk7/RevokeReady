@@ -2,9 +2,9 @@
 
 **Disconnect is not revocation.**
 
-RevokeReady is a private, portable incident-response workspace for AI tool access. It helps a person or small team map AI agents and other workloads to specific authorization grants, see which grants are shared, prepare a provider-side response, and distinguish manual observations of issuer access from merely disconnecting a client.
+RevokeReady is a private, portable incident-response workspace for application, service and AI access. It helps a person or small team map applications, AI agents and other workloads to specific authorization grants, see which grants are shared, prepare a provider-side response, and distinguish manual observations of issuer access from merely disconnecting a client.
 
-**It does not revoke accounts or credentials, scan your computer, or certify security.** No credentials, backend server, API calls, login, telemetry or dependency installation are required for the browser workspace. It is MIT-licensed and independently maintained, not affiliated with named providers.
+**The browser does not revoke accounts or credentials, scan your computer, or certify security.** The separately invoked [local Docker containment CLI](docs/DOCKER-CONTROL.md) can stop explicitly enrolled containers after preview and confirmation. It never revokes cloud access. No credentials, backend server, API calls, login, telemetry or dependency installation are required for the browser workspace. It is MIT-licensed and independently maintained, not affiliated with named providers.
 
 ![Actual RevokeReady desktop with synthetic incident drill](docs/images/revokeready-demo.png)
 
@@ -17,15 +17,15 @@ There are documented reports of [MCP authorizations surviving connector disconne
 1. Download the [release ZIP](https://github.com/Ajayprakashk7/RevokeReady/releases), verify its SHA-256 digest, and extract it to a local folder you trust. Alternatively clone the repository.
 2. Open `web/index.html` directly in your browser. It works with no server or network. Do not host private data on a public server.
 3. Press **Load sample drill** to explore a wholly fictional example. The Research Agent shares repository access with a Build Worker and has its own project key. There is also an unmapped OAuth grant. No actual accounts are present.
-4. Select the actor in scope. The response plan exposes shared consumers and unclear mappings, orders grants by declared scope, and provides official provider guidance. No account action is taken.
+4. Select one actor or use **Select all for preview**. The response plan exposes shared consumers and unclear mappings, orders grants by declared scope, and provides official provider guidance. No account action is taken.
 5. Practice by recording an observation. A local disconnect is distinct from issuer action, observed issuer absence/restriction, and independent denial evidence. Practice is visibly labeled tabletop; a real incident requires a fresh workspace. Only record evidence you actually possess; never test a compromised token solely to fill the ledger.
 6. Save private JSON explicitly if you need to continue later, or export the separately redacted plan for review. Import the private JSON into the same application. Review redacted files before sharing; they still contain provider/risk metadata.
 
 ![Actual plan display showing shared grants and unknown mapping](docs/images/revokeready-plan.png)
 
-### Supported guidance (11 grant types)
+### Supported guidance (15 grant types)
 
-GitHub OAuth authorization, personal access token, GitHub App user authorization, GitHub App installation; Google third-party connection and agent permission; OpenAI project/organization API key; Slack individual authorization and workspace installation; custom MCP OAuth; and other manually classified grants. The tool links only to fixed official documentation, not remote action endpoints. Consult the current provider guidance and verify account, issuer, ownership and scope before any manual action. Do not assume a restriction at one organization or an app removal invalidates separate credentials.
+GitHub OAuth authorization, personal access token, GitHub App user authorization, GitHub App installation; Google third-party connection and agent permission; OpenAI project/organization API key; Slack individual authorization and workspace installation; custom MCP OAuth; Microsoft Entra user identity/refresh sessions and separate application sessions; AWS IAM long-term keys and role temporary sessions; and other manually classified grants. The tool links only to fixed official documentation, not remote action endpoints. Consult the current provider guidance and verify account, issuer, ownership and scope before any manual action. Do not assume a restriction at one organization or an app removal invalidates separate credentials.
 
 ## Browser workspace
 
@@ -56,6 +56,10 @@ The demonstration evidence timestamps are fictional and fixed; running it later 
 
 Private workspace exports have `schemaVersion`, `mode`, `freshHours`, `actors`, `grants`, `targets`, `observations`. All fields, types, enums and references are validated. IDs are `A` or `G` followed by 3–6 digits; aliases must be short ASCII pseudonyms and should never contain an actual secret. Known credential-shaped labels and long unbroken tokens are rejected, but this is not a secret scanner. Scope and consumer coverage are explicitly user-declared. Observations use fixed kinds and UTC ISO timestamps and are ordered per grant. Imported files are unsigned editable records, **not** tamper-proof evidence. Maximum 200 actors, 400 grants, 2,500 observations, 512 KiB input, bounded JSON nesting. See the [design contract](docs/DESIGN.md) and examples.
 
+## Emergency containment extension
+
+[Read the full operational guide](docs/DOCKER-CONTROL.md) and [production roadmap and competitor research](docs/CONTAINMENT-DESIGN.md). Local stoppage, identity revocation, endpoint isolation and remote job cancellation are separate control planes. Unmapped actors and unverified grants stay visible.
+
 ## Verify and contribute
 
 ```sh
@@ -65,6 +69,6 @@ npx playwright install chromium
 node tests/browser.cjs
 ```
 
-Playwright, axe-core and Prettier are pinned **development-only** dependencies for browser testing, automated accessibility checks and formatting. The tested desktop fixture had no axe WCAG 2.1 A/AA violations; this does not certify accessibility for every state or browser. Browser workspace and CLI have no runtime dependencies. Native macOS Chromium testing uses an isolated headless browser profile and a synthetic fixture. [Actual narrow-screen demo](docs/images/revokeready-mobile.png). CI tests the CLI/core on Windows, Linux and macOS with Node 22 and 24, plus a local-file Chromium workflow on Linux. No real provider access, private credentials, external users or containment outcomes have been tested or certified. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+Playwright, axe-core and Prettier are pinned **development-only** dependencies for browser testing, automated accessibility checks and formatting. The tested desktop fixture had no axe WCAG 2.1 A/AA violations; this does not certify accessibility for every state or browser. Browser workspace and CLI have no runtime dependencies. Native macOS Chromium testing uses an isolated headless browser profile and a synthetic fixture. [Actual narrow-screen demo](docs/images/revokeready-mobile.png). CI tests the CLI/core on Windows, Linux and macOS with Node 22 and 24, plus a local-file Chromium workflow on Linux. No real provider access, private credentials, external users or whole-incident containment outcomes have been tested or certified. The separate Docker test uses disposable synthetic containers. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
-Do not use this project to revoke or access another person's accounts. Obtain the required ownership/administrative authority before real incident actions. Revocation cannot undo data already copied.
+Do not use this project to stop another person's workloads or revoke or access their accounts. Obtain the required ownership/administrative authority before real incident actions. Revocation cannot undo data already copied.

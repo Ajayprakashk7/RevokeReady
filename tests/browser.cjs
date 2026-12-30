@@ -46,6 +46,17 @@ async function main() {
     assert.ok(
       (await page.locator("#plan").innerText()).includes("Unknown mapping"),
     );
+    const beforeTargets = await page.locator("#targets input:checked").count();
+    assert.equal(beforeTargets, 1);
+    await page.locator("#targets-all").click();
+    assert.equal(
+      await page.locator("#targets input:checked").count(),
+      await page.locator("#targets input").count(),
+    );
+    await page.locator("#targets-clear").click();
+    assert.equal(await page.locator("#targets input:checked").count(), 0);
+    await page.locator("#targets input[value=A001]").check();
+    assert.equal(await page.locator("#targets input:checked").count(), 1);
     const accessibility = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();

@@ -452,6 +452,9 @@
     );
     if (!state.actors.length)
       $("targets").append(element("p", "No actors to select.", "empty-note"));
+    $("targets-all").disabled =
+      !state.actors.length || state.targets.length === state.actors.length;
+    $("targets-clear").disabled = !state.targets.length;
     renderPlan();
     renderLedger();
   }
@@ -477,6 +480,12 @@
   options($("obs-kind"), Object.entries(core.OBS));
   $("owner").value = "unknown";
   $("scope").value = "unknown";
+  $("targets-all").addEventListener("click", () =>
+    safe(() => commit({ ...state, targets: state.actors.map((a) => a.id) })),
+  );
+  $("targets-clear").addEventListener("click", () =>
+    safe(() => commit({ ...state, targets: [] })),
+  );
   $("actor-form").addEventListener("submit", (e) => {
     e.preventDefault();
     safe(() => {
