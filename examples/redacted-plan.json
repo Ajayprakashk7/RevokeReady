@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "mode": "tabletop",
+  "asOf": "2026-12-30T00:10:00.000Z",
+  "freshHours": 24,
+  "attestation": "user-reported-only",
+  "coverage": "declared-with-gaps",
+  "unknownCoverage": true,
+  "unmappedTargets": 0,
+  "selectedTargets": 1,
+  "allMappedRecentIssuerObservations": false,
+  "rows": [
+    {
+      "ordinal": 1,
+      "kind": "openai-api-key",
+      "ownerRole": "provider-admin",
+      "scope": "admin",
+      "relation": "targeted",
+      "targetCount": 1,
+      "otherCount": 0,
+      "unknownConsumers": false,
+      "requiresImpactReview": false,
+      "status": "issuer-absence-reported",
+      "ageHours": 0,
+      "observations": 2
+    },
+    {
+      "ordinal": 2,
+      "kind": "mcp-oauth-custom",
+      "ownerRole": "unknown",
+      "scope": "unknown",
+      "relation": "unmapped",
+      "targetCount": 0,
+      "otherCount": 0,
+      "unknownConsumers": true,
+      "requiresImpactReview": true,
+      "status": "unrecorded",
+      "ageHours": null,
+      "observations": 0
+    },
+    {
+      "ordinal": 3,
+      "kind": "github-oauth",
+      "ownerRole": "self",
+      "scope": "write",
+      "relation": "shared",
+      "targetCount": 1,
+      "otherCount": 1,
+      "unknownConsumers": false,
+      "requiresImpactReview": true,
+      "status": "client-only",
+      "ageHours": null,
+      "observations": 1
+    }
+  ],
+  "notice": "Only declared grants are assessed. No issuer has been contacted. Observations are user reports, not proof of containment; previously copied data and unrecorded access remain outside scope."
+}

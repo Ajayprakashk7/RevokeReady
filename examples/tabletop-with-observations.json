@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "mode": "tabletop",
+  "freshHours": 24,
+  "actors": [
+    {
+      "id": "A001",
+      "label": "Research Agent"
+    },
+    {
+      "id": "A002",
+      "label": "Build Worker"
+    }
+  ],
+  "grants": [
+    {
+      "id": "G001",
+      "label": "Shared repository access",
+      "kind": "github-oauth",
+      "ownerRole": "self",
+      "scope": "write",
+      "coverage": "known-as-reported",
+      "consumers": [
+        "A001",
+        "A002"
+      ]
+    },
+    {
+      "id": "G002",
+      "label": "Research project key",
+      "kind": "openai-api-key",
+      "ownerRole": "provider-admin",
+      "scope": "admin",
+      "coverage": "known-as-reported",
+      "consumers": [
+        "A001"
+      ]
+    },
+    {
+      "id": "G003",
+      "label": "Unmapped tool authorization",
+      "kind": "mcp-oauth-custom",
+      "ownerRole": "unknown",
+      "scope": "unknown",
+      "coverage": "unknown",
+      "consumers": []
+    },
+    {
+      "id": "G004",
+      "label": "Build workspace access",
+      "kind": "slack-user-auth",
+      "ownerRole": "self",
+      "scope": "read",
+      "coverage": "known-as-reported",
+      "consumers": [
+        "A002"
+      ]
+    }
+  ],
+  "targets": [
+    "A001"
+  ],
+  "observations": [
+    {
+      "grantId": "G001",
+      "kind": "client-disconnected",
+      "at": "2026-12-30T00:00:00.000Z"
+    },
+    {
+      "grantId": "G002",
+      "kind": "issuer-action-reported",
+      "at": "2026-12-30T00:01:00.000Z"
+    },
+    {
+      "grantId": "G002",
+      "kind": "issuer-absence-observed",
+      "at": "2026-12-30T00:02:00.000Z"
+    }
+  ]
+}
