@@ -9,7 +9,7 @@ const LABEL = "org.revokeready.stop-approved";
 const TEMPLATE =
   '{"id":{{json .Id}},"approved":{{eq (index .Config.Labels "' +
   LABEL +
-  '") "1"}},"running":{{json .State.Running}},"paused":{{json .State.Paused}},"restarting":{{json .State.Restarting}},"status":{{json .State.Status}},"started":{{json .State.StartedAt}},"restart":{{json .HostConfig.RestartPolicy.Name}},"autoRemove":{{json .HostConfig.AutoRemove}},"orchestrated":{{or (ne (index .Config.Labels "com.docker.swarm.service.id") "") (ne (index .Config.Labels "io.kubernetes.pod.name") "")}}}';
+  '") "1"}},"running":{{json .State.Running}},"paused":{{json .State.Paused}},"restarting":{{json .State.Restarting}},"status":{{json .State.Status}},"started":{{json .State.StartedAt}},"restart":{{json .HostConfig.RestartPolicy.Name}},"autoRemove":{{json .HostConfig.AutoRemove}},"orchestrated":{{if or (index .Config.Labels "com.docker.swarm.service.id") (index .Config.Labels "io.kubernetes.pod.name")}}true{{else}}false{{end}}}';
 function openDocker(socket) {
   if (
     process.platform === "win32" ||

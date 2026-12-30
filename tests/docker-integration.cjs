@@ -96,6 +96,7 @@ try {
   assert.equal(
     p.rows.find((r) => r.containerId === worker).decision,
     "eligible",
+    JSON.stringify(p.rows.find((r) => r.containerId === worker).observed),
   );
   assert.equal(
     p.rows.find((r) => r.containerId === decoy).decision,
