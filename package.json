@@ -1,1 +1,23 @@
-{"name":"revokeready","version":"1.0.0","description":"Offline AI access incident planning and revocation evidence tracker","license":"MIT","private":true,"type":"commonjs","engines":{"node":">=22"},"scripts":{"test":"node --test tests/*.test.cjs","demo":"node src/cli.cjs demo","check":"node --check web/core.js && node --check web/app.js && node --check src/cli.cjs && npm test"},"devDependencies":{"playwright":"1.66.1"}}
+{
+  "name": "revokeready",
+  "version": "1.0.0",
+  "description": "Offline AI access incident planning and revocation evidence tracker",
+  "license": "MIT",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "demo": "node src/cli.cjs demo",
+    "check": "npm run format:check && node --check web/core.js && node --check web/app.js && node --check src/cli.cjs && npm test",
+    "format:check": "prettier --check web src tests package.json",
+    "test:browser": "node tests/browser.cjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}

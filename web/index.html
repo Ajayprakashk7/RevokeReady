@@ -1,29 +1,299 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer"><title>RevokeReady · Access response workspace</title>
-  <link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="app.js"></script>
-</head>
-<body>
-<a href="#main" class="skip-link">Skip to workspace</a>
-<header class="header"><div class="brand"><span class="brand-mark" aria-hidden="true">R<span></span></span><div><strong>RevokeReady</strong><small>Access response workspace · v1.0</small></div></div><div class="header-status"><span class="dot"></span> OFFLINE · NO ACCOUNT ACTIONS</div></header>
-<main id="main">
-<section class="hero"><div><p class="eyebrow">INCIDENT READINESS / LOCAL WORKSPACE</p><h1>Disconnect is not revocation.</h1><p>Map which AI tools use which grants, understand collateral impact, and keep a record of provider-side observations. Nothing in this workspace contacts providers or disables access.</p></div><aside class="hero-box"><span class="eyebrow">CURRENT MODE</span><strong id="mode-display">TABLETOP</strong><p id="mode-description">Practice with aliases and simulated observations. Never count this as real containment.</p><button id="switch-mode" class="secondary">Start new incident workspace</button></aside></section>
-<section class="notice" aria-label="Safety notice"><strong>Keep credentials out.</strong> Use short non-sensitive aliases only. Data is in memory until you explicitly export it. A reported issuer observation is not independent verification. Never test an exposed key or take unauthorized action.</section>
-<section class="toolbar" aria-label="Workspace actions"><div><button id="demo" class="primary">Load sample drill</button><button id="reset" class="secondary">New tabletop</button></div><div><button id="import-button" class="secondary">Import private JSON</button><input id="import" class="visually-hidden" type="file" accept="application/json,.json"><button id="export" class="secondary">Save private JSON</button><button id="export-report" class="primary">Export redacted plan</button></div></section>
-<div id="message" role="status" aria-live="polite" class="status-message"></div>
-<section class="metrics" aria-label="Inventory summary"><article><span>DECLARED ACTORS</span><strong id="actor-count">0</strong><small>AI tools and workloads</small></article><article><span>DECLARED GRANTS</span><strong id="grant-count">0</strong><small>Provider-side access records</small></article><article><span>PLANNED GRANTS</span><strong id="plan-count">0</strong><small>Selected and uncertain mapping</small></article><article><span>FRESH ISSUER REPORTS</span><strong id="report-count">0</strong><small>Self-attested; not proof</small></article></section>
-<div class="layout">
-<aside class="inventory">
-<section class="panel"><div class="panel-heading"><div><p class="eyebrow">01 · INVENTORY</p><h2>Actors</h2></div><span class="pill">Aliases only</span></div><p class="muted">Add AI assistants, integrations, background workers or other workloads you have permission to consider.</p><form id="actor-form" novalidate><label for="actor-alias">Actor alias</label><div class="row"><input id="actor-alias" maxlength="48" autocomplete="off" placeholder="e.g. Research Agent" required><button class="primary" type="submit" id="actor-submit">Add</button></div><button id="actor-cancel" type="button" class="secondary hidden">Cancel edit</button></form><ul id="actors" class="list"></ul></section>
-<section class="panel"><div class="panel-heading"><div><p class="eyebrow">02 · AUTHORIZATIONS</p><h2>Grants</h2></div><span class="pill">No tokens</span></div><p class="muted">One record per distinct issuer grant. A shared token or authorization is one grant with multiple consumers.</p><form id="grant-form" novalidate><label for="grant-alias">Grant alias</label><input id="grant-alias" maxlength="48" autocomplete="off" placeholder="e.g. Research project key" required><label for="kind">Provider / grant type</label><select id="kind"></select><div class="two-col"><div><label for="owner">Responsible authority</label><select id="owner"></select></div><div><label for="scope">Declared access</label><select id="scope"></select></div></div><label for="coverage">Known consumer coverage</label><select id="coverage"><option value="unknown">Unknown or incomplete</option><option value="known-as-reported">Known as reported (not discovered)</option></select><fieldset><legend>Consumers of this grant</legend><div id="consumers" class="checkbox-stack"></div></fieldset><div class="row"><button class="primary" type="submit" id="grant-submit">Add grant</button><button type="button" class="secondary hidden" id="grant-cancel">Cancel edit</button></div></form><ul id="grants" class="list"></ul></section>
-</aside>
-<div class="plan-column">
-<section class="panel"><div class="panel-heading"><div><p class="eyebrow">03 · BLAST RADIUS</p><h2>Targeted response plan</h2></div><span id="coverage-pill" class="pill caution">Unassessed</span></div><p class="muted">Select the actors in scope. Shared grant means revocation may affect other workloads. Unknown grants are included for investigation, not presumed compromised.</p><fieldset><legend>Target actors</legend><div id="targets" class="checkbox-grid"></div></fieldset><div class="fresh-row"><label for="fresh">Issuer observation freshness (hours)</label><div class="row"><input id="fresh" type="number" min="1" max="720" step="1" value="24"><button id="fresh-save" class="secondary">Apply</button></div></div><div id="plan-summary" class="insight"></div><div id="plan" class="plan-list"></div></section>
-<section class="panel"><div class="panel-heading"><div><p class="eyebrow">04 · EVIDENCE LEDGER</p><h2>Reported observations</h2></div><span class="pill">Append only in this workspace</span></div><p class="muted">Record only what was observed in the chosen mode. “Client disconnected” and “issuer action performed” are not evidence of issuer absence. Never attempt a live credential test just to fill this ledger.</p><form id="observe-form" novalidate><div class="two-col"><div><label for="obs-grant">Grant</label><select id="obs-grant"></select></div><div><label for="obs-kind">Observation</label><select id="obs-kind"></select></div></div><label class="check"><input type="checkbox" id="attest"> I confirm this is a <span id="attest-mode">simulated tabletop</span> observation for the exact grant and scope, not an assumption.</label><button class="primary" type="submit" id="obs-submit">Record observation</button></form><div class="ledger-wrap"><table><thead><tr><th>UTC time</th><th>Grant alias</th><th>Reported observation</th></tr></thead><tbody id="ledger"></tbody></table></div></section>
-</div></div>
-<section class="panel footer-panel"><h2>What this product does not do</h2><p>RevokeReady does not discover real credentials, scan system files, call provider APIs, validate identity, stop a process, revoke access, rotate secrets, or certify that an incident is contained. It is a planning and user-attested evidence tool. Unknown access, copied data, refresh credentials and external clients can remain outside the declared inventory.</p><p>Provider guidance links open official external documentation only when you choose. Keep private exports in a protected folder, never in a public repository. Redacted exports omit aliases and internal IDs but still contain provider types and risk metadata; review before sharing.</p></section>
-</main><footer><span>RevokeReady · MIT · Local-first, no telemetry</span><span>Evidence ≠ assurance</span></footer>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>RevokeReady · Access response workspace</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to workspace</a>
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">R<span></span></span>
+        <div>
+          <strong>RevokeReady</strong
+          ><small>Access response workspace · v1.0</small>
+        </div>
+      </div>
+      <div class="header-status">
+        <span class="dot"></span> OFFLINE · NO ACCOUNT ACTIONS
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">INCIDENT READINESS / LOCAL WORKSPACE</p>
+          <h1>Disconnect is not revocation.</h1>
+          <p>
+            Map which AI tools use which grants, understand collateral impact,
+            and keep a record of provider-side observations. Nothing in this
+            workspace contacts providers or disables access.
+          </p>
+        </div>
+        <aside class="hero-box">
+          <span class="eyebrow">CURRENT MODE</span
+          ><strong id="mode-display">TABLETOP</strong>
+          <p id="mode-description">
+            Practice with aliases and simulated observations. Never count this
+            as real containment.
+          </p>
+          <button id="switch-mode" class="secondary">
+            Start new incident workspace
+          </button>
+        </aside>
+      </section>
+      <section class="notice" aria-label="Safety notice">
+        <strong>Keep credentials out.</strong> Use short non-sensitive aliases
+        only. Data is in memory until you explicitly export it. A reported
+        issuer observation is not independent verification. Never test an
+        exposed key or take unauthorized action.
+      </section>
+      <section class="toolbar" aria-label="Workspace actions">
+        <div>
+          <button id="demo" class="primary">Load sample drill</button
+          ><button id="reset" class="secondary">New tabletop</button>
+        </div>
+        <div>
+          <button id="import-button" class="secondary">
+            Import private JSON</button
+          ><input
+            id="import"
+            type="file"
+            hidden
+            aria-label="Import private JSON file"
+            accept="application/json,.json"
+          /><button id="export" class="secondary">Save private JSON</button
+          ><button id="export-report" class="primary">
+            Export redacted plan
+          </button>
+        </div>
+      </section>
+      <div
+        id="message"
+        role="status"
+        aria-live="polite"
+        class="status-message"
+      ></div>
+      <section class="metrics" aria-label="Inventory summary">
+        <article>
+          <span>DECLARED ACTORS</span><strong id="actor-count">0</strong
+          ><small>AI tools and workloads</small>
+        </article>
+        <article>
+          <span>DECLARED GRANTS</span><strong id="grant-count">0</strong
+          ><small>Provider-side access records</small>
+        </article>
+        <article>
+          <span>PLANNED GRANTS</span><strong id="plan-count">0</strong
+          ><small>Selected and uncertain mapping</small>
+        </article>
+        <article>
+          <span>FRESH ISSUER REPORTS</span><strong id="report-count">0</strong
+          ><small>Self-attested; not proof</small>
+        </article>
+      </section>
+      <div class="layout">
+        <aside class="inventory">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">01 · INVENTORY</p>
+                <h2>Actors</h2>
+              </div>
+              <span class="pill">Aliases only</span>
+            </div>
+            <p class="muted">
+              Add AI assistants, integrations, background workers or other
+              workloads you have permission to consider.
+            </p>
+            <form id="actor-form" novalidate>
+              <label for="actor-alias">Actor alias</label>
+              <div class="row">
+                <input
+                  id="actor-alias"
+                  maxlength="48"
+                  autocomplete="off"
+                  placeholder="e.g. Research Agent"
+                  required
+                /><button class="primary" type="submit" id="actor-submit">
+                  Add
+                </button>
+              </div>
+              <button id="actor-cancel" type="button" class="secondary hidden">
+                Cancel edit
+              </button>
+            </form>
+            <ul id="actors" class="list"></ul>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">02 · AUTHORIZATIONS</p>
+                <h2>Grants</h2>
+              </div>
+              <span class="pill">No tokens</span>
+            </div>
+            <p class="muted">
+              One record per distinct issuer grant. A shared token or
+              authorization is one grant with multiple consumers.
+            </p>
+            <form id="grant-form" novalidate>
+              <label for="grant-alias">Grant alias</label
+              ><input
+                id="grant-alias"
+                maxlength="48"
+                autocomplete="off"
+                placeholder="e.g. Research project key"
+                required
+              /><label for="kind">Provider / grant type</label
+              ><select id="kind"></select>
+              <div class="two-col">
+                <div>
+                  <label for="owner">Responsible authority</label
+                  ><select id="owner"></select>
+                </div>
+                <div>
+                  <label for="scope">Declared access</label
+                  ><select id="scope"></select>
+                </div>
+              </div>
+              <label for="coverage">Known consumer coverage</label
+              ><select id="coverage">
+                <option value="unknown">Unknown or incomplete</option>
+                <option value="known-as-reported">
+                  Known as reported (not discovered)
+                </option>
+              </select>
+              <fieldset>
+                <legend>Consumers of this grant</legend>
+                <div id="consumers" class="checkbox-stack"></div>
+              </fieldset>
+              <div class="row">
+                <button class="primary" type="submit" id="grant-submit">
+                  Add grant</button
+                ><button
+                  type="button"
+                  class="secondary hidden"
+                  id="grant-cancel"
+                >
+                  Cancel edit
+                </button>
+              </div>
+            </form>
+            <ul id="grants" class="list"></ul>
+          </section>
+        </aside>
+        <div class="plan-column">
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">03 · BLAST RADIUS</p>
+                <h2>Targeted response plan</h2>
+              </div>
+              <span id="coverage-pill" class="pill caution">Unassessed</span>
+            </div>
+            <p class="muted">
+              Select the actors in scope. Shared grant means revocation may
+              affect other workloads. Unknown grants are included for
+              investigation, not presumed compromised.
+            </p>
+            <fieldset>
+              <legend>Target actors</legend>
+              <div id="targets" class="checkbox-grid"></div>
+            </fieldset>
+            <div class="fresh-row">
+              <label for="fresh">Issuer observation freshness (hours)</label>
+              <div class="row">
+                <input
+                  id="fresh"
+                  type="number"
+                  min="1"
+                  max="720"
+                  step="1"
+                  value="24"
+                /><button id="fresh-save" class="secondary">Apply</button>
+              </div>
+            </div>
+            <div id="plan-summary" class="insight"></div>
+            <div id="plan" class="plan-list"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">04 · EVIDENCE LEDGER</p>
+                <h2>Reported observations</h2>
+              </div>
+              <span class="pill">Append only in this workspace</span>
+            </div>
+            <p class="muted">
+              Record only what was observed in the chosen mode. “Client
+              disconnected” and “issuer action performed” are not evidence of
+              issuer absence. Never attempt a live credential test just to fill
+              this ledger.
+            </p>
+            <form id="observe-form" novalidate>
+              <div class="two-col">
+                <div>
+                  <label for="obs-grant">Grant</label
+                  ><select id="obs-grant"></select>
+                </div>
+                <div>
+                  <label for="obs-kind">Observation</label
+                  ><select id="obs-kind"></select>
+                </div>
+              </div>
+              <label class="check"
+                ><input type="checkbox" id="attest" /> I confirm this is a
+                <span id="attest-mode">simulated tabletop</span> observation for
+                the exact grant and scope, not an assumption.</label
+              ><button class="primary" type="submit" id="obs-submit">
+                Record observation
+              </button>
+            </form>
+            <div class="ledger-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>UTC time</th>
+                    <th>Grant alias</th>
+                    <th>Reported observation</th>
+                  </tr>
+                </thead>
+                <tbody id="ledger"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="panel footer-panel">
+        <h2>What this product does not do</h2>
+        <p>
+          RevokeReady does not discover real credentials, scan system files,
+          call provider APIs, validate identity, stop a process, revoke access,
+          rotate secrets, or certify that an incident is contained. It is a
+          planning and user-attested evidence tool. Unknown access, copied data,
+          refresh credentials and external clients can remain outside the
+          declared inventory.
+        </p>
+        <p>
+          Provider guidance links open official external documentation only when
+          you choose. Keep private exports in a protected folder, never in a
+          public repository. Redacted exports omit aliases and internal IDs but
+          still contain provider types and risk metadata; review before sharing.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <span>RevokeReady · MIT · Local-first, no telemetry</span
+      ><span>Evidence ≠ assurance</span>
+    </footer>
+  </body>
+</html>
